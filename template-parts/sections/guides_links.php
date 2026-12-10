@@ -32,10 +32,16 @@ if (! $items) {
             <a class="ar-related-all" href="<?php echo esc_url(get_post_type_archive_link('guide')); ?>"><?php echo esc_html(tm_t('Усі статті →', 'Все статьи →')); ?></a>
         </div>
 
-        <div class="ar-related">
-            <?php foreach ($items as $id) : ?>
-                <?php get_template_part('template-parts/guides/guide-card', null, array('id' => $id)); ?>
-            <?php endforeach; ?>
+        <div class="ar-slider">
+            <button class="ar-slider__arrow ar-slider__arrow--prev" type="button" aria-label="<?php echo esc_attr(tm_t('Попередні статті', 'Предыдущие статьи')); ?>">‹</button>
+
+            <div class="ar-related ar-related--slider">
+                <?php foreach ($items as $id) : ?>
+                    <?php get_template_part('template-parts/guides/guide-card', null, array('id' => $id)); ?>
+                <?php endforeach; ?>
+            </div>
+
+            <button class="ar-slider__arrow ar-slider__arrow--next" type="button" aria-label="<?php echo esc_attr(tm_t('Наступні статті', 'Следующие статьи')); ?>">›</button>
         </div>
     </div>
 </section>
