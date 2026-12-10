@@ -1,0 +1,141 @@
+/* Общие детали карточек "Форми" и "Стилі" (макет кухонь, 12.2026) */
+
+.kn-head {
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.kn-eye {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+    margin-bottom: 14px;
+}
+
+.kn-h2 {
+    font-family: var(--f-serif);
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.3;
+    margin: 0;
+    text-wrap: balance;
+}
+
+.kn-lead {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--c-text);
+}
+
+.kn-pill {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(74, 46, 30, .28);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #4A3B2C;
+}
+
+.kn-h3 {
+    font-family: var(--f-serif);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--c-ink);
+}
+
+.kn-h3 em {
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--c-accent);
+}
+
+.kn-go {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--c-brown);
+    color: var(--c-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s ease, color .2s ease;
+}
+
+.kn-note {
+    max-width: 640px;
+    margin: 40px auto 0;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--c-text);
+}
+
+.kn-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.kn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 15px 32px;
+    border-radius: 999px;
+    background: var(--c-brown);
+    color: var(--c-cream);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.kn-cta:hover {
+    background: #5E3B26;
+    color: var(--c-cream);
+}
+
+/* Вторая кнопка: контурная */
+.kn-cta--ghost {
+    background: transparent;
+    color: var(--c-brown);
+    border: 1.5px solid rgba(74, 46, 30, .3);
+}
+
+.kn-cta--ghost:hover {
+    background: var(--c-brown);
+    color: var(--c-cream);
+}
+
+.kn-cta:focus-visible {
+    outline: 3px solid var(--c-gold-line);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .kn-h2 {
+        font-size: 29px;
+    }
+
+    .kn-h3 {
+        font-size: 26px;
+    }
+
+    .kn-cta {
+        width: 100%;
+    }
+}

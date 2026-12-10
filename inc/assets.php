@@ -61,6 +61,14 @@ add_action('wp_enqueue_scripts', function () {
 		}
 	}
 
+	// Общие детали карточек для секций "Форми" и "Стилі".
+	if (array_intersect(array('shape_cards', 'style_cards'), tm_page_layouts())) {
+		$rel = 'assets/css/kn-cards.css';
+		if (file_exists(TM_DIR . '/' . $rel)) {
+			wp_enqueue_style('tm-kn-cards', TM_URI . '/' . $rel, array('tm-base'), tm_asset_version($rel));
+		}
+	}
+
 	// Сторінка "Наші роботи" (/service/) і сторінки категорій: у них немає секцій, тому підключаємо свої файли.
 	if (is_post_type_archive('project') || is_tax('project_category')) {
 		foreach (array('works', 'sections/form_card') as $name) {
