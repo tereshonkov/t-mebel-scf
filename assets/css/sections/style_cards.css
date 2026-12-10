@@ -1,0 +1,158 @@
+/* Секция "Стилі": фото на всю карточку, сетка 12 колонок, широкие (7) и узкие (5) чередуются. */
+
+.kstyle {
+    background: var(--c-cream);
+    padding: 90px var(--gutter);
+}
+
+.kstyle__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+}
+
+.kstyle__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.kstyle__card {
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 120px;
+    border-radius: var(--radius-lg);
+    background: #33200F;
+    color: var(--c-cream);
+    text-decoration: none;
+    box-shadow: 0 16px 40px -26px rgba(42, 33, 24, .55);
+}
+
+a.kstyle__card:hover {
+    color: var(--c-cream);
+}
+
+a.kstyle__card:focus-visible {
+    outline: 3px solid var(--c-gold-line);
+    outline-offset: 3px;
+}
+
+.kstyle__card--wide {
+    grid-column: span 7;
+}
+
+.kstyle__card--narrow {
+    grid-column: span 5;
+}
+
+.kstyle__card--full {
+    grid-column: 1 / -1;
+}
+
+.kstyle__img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.2, 0, .2, 1);
+}
+
+a.kstyle__card:hover .kstyle__img {
+    transform: scale(1.05);
+}
+
+/* Затемнение сверху (под заголовок) и снизу (под текст), середина фото открыта */
+.kstyle__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(33, 20, 10, .84) 0%,
+            rgba(33, 20, 10, .66) 28%,
+            rgba(33, 20, 10, .08) 48%,
+            rgba(33, 20, 10, .08) 62%,
+            rgba(33, 20, 10, .78) 80%,
+            rgba(33, 20, 10, .92) 100%);
+}
+
+.kstyle__top {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kstyle__top .kn-pill {
+    border-color: rgba(251, 244, 233, .55);
+    color: var(--c-cream);
+}
+
+.kstyle__top .kn-h3 {
+    color: var(--c-cream);
+}
+
+.kstyle__top .kn-h3 em {
+    color: var(--c-gold);
+}
+
+.kstyle__bottom {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.kstyle__text {
+    margin: 0;
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #F0E6D8;
+}
+
+/* Светлая стрелка на тёмном фото */
+.kstyle__card .kn-go {
+    background: var(--c-cream);
+    color: var(--c-brown);
+}
+
+a.kstyle__card:hover .kn-go {
+    background: var(--c-gold);
+    color: var(--c-ink);
+}
+
+@media (max-width: 900px) {
+
+    .kstyle__card--wide,
+    .kstyle__card--narrow {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 640px) {
+    .kstyle {
+        padding: 56px var(--gutter);
+    }
+
+    .kstyle__card--wide,
+    .kstyle__card--narrow {
+        grid-column: 1 / -1;
+    }
+
+    .kstyle__card {
+        min-height: 460px;
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kstyle__img {
+        transition: none;
+    }
+}
