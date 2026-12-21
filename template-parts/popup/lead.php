@@ -15,7 +15,7 @@ $form_id = trim((string) tm_opt('popup_form'));
 		<div class="pp-view" data-pp-form>
 			<div class="pp-badge"><?php echo esc_html(tm_t('Індивідуальний розрахунок', 'Индивидуальный расчёт')); ?></div>
 			<div id="pp-title" class="pp-title"><?php echo esc_html(tm_t('Залиште контакти', 'Оставьте контакты')); ?></div>
-			<p class="pp-sub"><?php echo esc_html(tm_t('Розрахуємо вартість під ваш простір і безкоштовно проконсультуємо', 'Рассчитаем стоимость под ваше пространство и бесплатно проконсультируем')); ?></p>
+			<p class="pp-sub"><?php echo esc_html(tm_t('Розрахуємо вартість під ваш простір і відповімо на питання', 'Рассчитаем стоимость под ваше пространство и ответим на вопросы')); ?></p>
 
 			<?php echo do_shortcode('[contact-form-7 id="' . esc_attr($form_id) . '"]'); ?>
 
