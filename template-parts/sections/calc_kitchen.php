@@ -30,7 +30,7 @@ if (! $button_url) {
     $button_url = $calc_page ? get_permalink($calc_page) : home_url(tm_t('/calculator/', '/ru/kalkulyator/'));
 }
 
-$defaults = array('shape' => 'corner', 'length' => 4, 'facade' => 'standard');
+$defaults = array('shape' => 'corner', 'length' => 3.5, 'facade' => 'basic');
 $result   = tm_calc_compute($defaults);
 
 $shapes = array(

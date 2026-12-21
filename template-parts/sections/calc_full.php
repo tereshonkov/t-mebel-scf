@@ -53,9 +53,9 @@ $hardware = array(
 $shape_get = isset($_GET['shape']) ? sanitize_key(wp_unslash($_GET['shape'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 $defaults  = array(
     'shape'    => isset($shapes[$shape_get]) ? $shape_get : 'corner',
-    'length'   => 4,
-    'facade'   => 'standard',
-    'top'      => 'arpa',
+    'length'   => 3.5,
+    'facade'   => 'basic',
+    'top'      => 'dsp',
     'hardware' => 'standard',
 );
 $result = tm_calc_compute($defaults);
