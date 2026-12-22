@@ -4,7 +4,8 @@
  * Секция "Плитки форм кухни" для главной (по макету): фото-карточки,
  * каждая ведёт в калькулятор с уже выбранной формой (/calculator/?shape=corner).
  * Цена "від X грн" считается на сервере той же формулой, что и калькулятор:
- * кухня 4 м с базовыми фасадами, то есть самая низкая цена для этой формы.
+ * базовые фасады, то есть самая низкая цена для этой формы.
+ * Длина для примера: прямая 3 м, угловая 3,5 м, остальные 4 м (массив $lengths).
  *
  * Поля секции в админке (все необязательные):
  *   eyebrow, title, text и повторитель tiles: в каждой строке shape (форма) и image (фото).
@@ -52,6 +53,12 @@ if (! $tiles) {
 $from = tm_t('від', 'от');
 $cur  = tm_t('грн', 'грн');
 $go   = tm_t('Розрахувати →', 'Рассчитать →');
+
+// Длина кухни в метрах для примера цены. Чего нет в списке, считаем для 4 м.
+$lengths = array(
+    'straight' => 3,
+    'corner'   => 3.5,
+);
 ?>
 <section class="ct">
     <div class="ct__inner">
@@ -70,8 +77,10 @@ $go   = tm_t('Розрахувати →', 'Рассчитать →');
                 $shape  = $tile['shape'];
                 $label  = $labels[$shape];
                 $image  = $tile['image'];
-                $result = tm_calc_compute(array('shape' => $shape, 'length' => 4, 'facade' => 'basic'));
-                $price  = $from . ' ' . number_format($result['min'], 0, ',', "\u{00A0}") . ' ' . $cur;
+                $length = $lengths[$shape] ?? 4;
+                $result = tm_calc_compute(array('shape' => $shape, 'length' => $length, 'facade' => 'basic'));
+                // 3.5 -> "3,5 м від 99 000 грн"
+                $price  = str_replace('.', ',', (string) $length) . ' ' . tm_t('м', 'м') . ' ' . $from . ' ' . number_format($result['min'], 0, ',', "\u{00A0}") . ' ' . $cur;
                 ?>
                 <a class="ct__card" href="<?php echo esc_url(add_query_arg('shape', $shape, $calc_url)); ?>">
                     <?php echo tm_image($image, 'large', array('class' => 'ct__img', 'loading' => 'lazy')); // phpcs:ignore WordPress.Security.EscapeOutput 
