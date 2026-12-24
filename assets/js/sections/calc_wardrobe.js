@@ -79,7 +79,9 @@
 
   function render(data) {
     priceEl.textContent = fmt(data.min) + " – " + fmt(data.max) + " грн";
-    perEl.textContent = "≈ " + fmt(data.per_meter) + " " + tPer;
+    if (perEl) {
+      perEl.textContent = "≈ " + fmt(data.per_meter) + " " + tPer;
+    }
     if (doorsEl && data.doors) {
       doorsEl.textContent = data.doors;
     }
