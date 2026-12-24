@@ -189,7 +189,6 @@ $m = tm_t('м', 'м');
             <div class="cl-card">
                 <div class="cl-card-label"><?php echo esc_html(tm_t('Орієнтовна вартість', 'Ориентировочная стоимость')); ?></div>
                 <div class="cl-price" data-calc-price><?php echo esc_html($fmt($result['min']) . ' – ' . $fmt($result['max']) . ' ' . tm_t('грн', 'грн')); ?></div>
-                <div class="cl-per" data-calc-per><?php echo esc_html('≈ ' . $fmt((int) (round($result['per_meter'] / 1000) * 1000)) . ' ' . tm_t('грн за погонний метр', 'грн за погонный метр')); ?></div>
 
                 <div class="cl-rows">
                     <div class="cl-row"><span><?php echo esc_html(tm_t('Форма', 'Форма')); ?></span><b data-sum="shape"><?php echo esc_html($shapes[$defaults['shape']][0]); ?></b></div>
@@ -207,7 +206,6 @@ $m = tm_t('м', 'м');
                         <input class="cl-input" type="tel" name="lead_phone" autocomplete="tel" placeholder="<?php echo esc_attr(tm_t('Телефон', 'Телефон')); ?>" required>
                         <input class="cl-hp" type="text" name="lead_site" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <button type="button" class="cl-send" data-calc-send><?php echo esc_html(tm_t('Уточнити ціну', 'Уточнить цену')); ?></button>
-                        <div class="cl-fine"><?php echo esc_html(tm_t('Ціна орієнтовна. Остаточна вартість після заміру і погодження проєкту.', 'Цена ориентировочная. Окончательная стоимость после замера и согласования проекта.')); ?></div>
                     </div>
                     <div class="cl-thanks" data-calc-thanks hidden>
                         <div class="cl-thanks-ico">✓</div>
