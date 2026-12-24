@@ -467,6 +467,12 @@
     display: none
 }
 
+.cl-lead-text {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
 @media (max-width:1024px) {
     .cl-layout {
         grid-template-columns: 1fr

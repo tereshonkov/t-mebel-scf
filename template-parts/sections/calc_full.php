@@ -201,11 +201,12 @@ $m = tm_t('м', 'м');
 
                 <?php if (function_exists('tm_calc_send_lead')) : ?>
                     <div class="cl-lead" data-calc-lead>
-                        <div class="cl-lead-title"><?php echo esc_html($form_title); ?></div>
+                        <div class="cl-lead-title"><?php echo esc_html(tm_t('Уточнимо ціну для вашої кухні', 'Уточним цену для вашей кухни')); ?></div>
+                        <p class="cl-lead-text"><?php echo esc_html(tm_t('Калькулятор не бачить труб, нерівних стін і вашої техніки. Залиште номер: поставимо кілька питань і скажемо, що може змінити ціну саме у вас.', 'Калькулятор не видит труб, неровных стен и вашей техники. Оставьте номер: зададим несколько вопросов и скажем, что может изменить цену именно у вас.')); ?></p>
                         <input class="cl-input" type="text" name="lead_name" autocomplete="name" placeholder="<?php echo esc_attr(tm_t('Ваше ім’я', 'Ваше имя')); ?>">
                         <input class="cl-input" type="tel" name="lead_phone" autocomplete="tel" placeholder="<?php echo esc_attr(tm_t('Телефон', 'Телефон')); ?>" required>
                         <input class="cl-hp" type="text" name="lead_site" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <button type="button" class="cl-send" data-calc-send><?php echo esc_html(tm_t('Надіслати параметри', 'Отправить параметры')); ?></button>
+                        <button type="button" class="cl-send" data-calc-send><?php echo esc_html(tm_t('Уточнити ціну', 'Уточнить цену')); ?></button>
                         <div class="cl-fine"><?php echo esc_html(tm_t('Ціна орієнтовна. Остаточна вартість після заміру і погодження проєкту.', 'Цена ориентировочная. Окончательная стоимость после замера и согласования проекта.')); ?></div>
                     </div>
                     <div class="cl-thanks" data-calc-thanks hidden>
