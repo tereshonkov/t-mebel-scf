@@ -11,6 +11,7 @@ if (! defined('ABSPATH')) {
 
 define('TM_AW_ID', 'AW-16643061743'); // Google Ads
 define('TM_GA_ID', 'G-DSKK22XDCJ');   // GA4
+define('TM_CLARITY_ID', '1000xueev9y'); // Microsoft Clarity
 
 // Метки конверсий Google Ads (часть после слэша в send_to). Пока пусто, события для Ads не отправляются.
 define('TM_AW_LEAD_LABEL', '');  // заявка с формы
@@ -101,3 +102,50 @@ add_action('wp_footer', function () {
     </script>
 <?php
 }, 99);
+
+// Microsoft Clarity: записи сессий только на страницах услуг, калькуляторов и контактов.
+function tm_clarity_enabled()
+{
+    if (! tm_tracking_enabled()) {
+        return false;
+    }
+    return is_tax('project_category')
+        || is_page(array('calculator', 'kalkulyator', 'calculator-shafa', 'kalkulyator-shkafa', 'contacts', 'kontakty'));
+}
+
+add_action('wp_head', function () {
+    if (! tm_clarity_enabled()) {
+        return;
+    }
+?>
+    <script>
+        // Clarity грузим так же, как Google: при первом действии посетителя или через 5 секунд.
+        (function(c, l, a, r, i) {
+            c[a] = c[a] || function() {
+                (c[a].q = c[a].q || []).push(arguments);
+            };
+            var loaded = false;
+
+            function load() {
+                if (loaded) {
+                    return;
+                }
+                loaded = true;
+                var t = l.createElement(r);
+                t.async = 1;
+                t.src = 'https://www.clarity.ms/tag/' + i;
+                l.head.appendChild(t);
+            }
+            ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function(ev) {
+                c.addEventListener(ev, load, {
+                    once: true,
+                    passive: true
+                });
+            });
+            c.addEventListener('load', function() {
+                setTimeout(load, 5000);
+            });
+        })(window, document, 'clarity', 'script', '<?php echo esc_js(TM_CLARITY_ID); ?>');
+    </script>
+<?php
+}, 2);
