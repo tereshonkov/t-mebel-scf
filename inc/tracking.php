@@ -103,13 +103,15 @@ add_action('wp_footer', function () {
 <?php
 }, 99);
 
-// Microsoft Clarity: записи сессий только на страницах услуг, калькуляторов и контактов.
+// Microsoft Clarity: главная, «Про нас», страницы услуг, калькуляторы и контакты.
 function tm_clarity_enabled()
 {
     if (! tm_tracking_enabled()) {
         return false;
     }
-    return is_tax('project_category')
+    return is_front_page()
+        || is_page(array(23, 53, 'about', 'o-nas'))
+        || is_tax('project_category')
         || is_page(array('calculator', 'kalkulyator', 'calculator-shafa', 'kalkulyator-shkafa', 'contacts', 'kontakty'));
 }
 
