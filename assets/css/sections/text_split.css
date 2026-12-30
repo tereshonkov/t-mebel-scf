@@ -53,3 +53,7 @@
 		font-size: 28px
 	}
 }
+
+.wide-image+.text-split {
+	padding-top: 56px
+}
