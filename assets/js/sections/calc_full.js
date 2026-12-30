@@ -216,6 +216,20 @@
         sendLead();
       }
     });
+
+    // Человек начал заполнять контакты (а не просто кликал по калькулятору).
+    var leadStarted = false;
+    ["lead_name", "lead_phone"].forEach(function (n) {
+      field(n).addEventListener("focus", function () {
+        if (leadStarted) return;
+        leadStarted = true;
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "lead_form_start", {
+            calc_type: "kitchen_full",
+          });
+        }
+      });
+    });
   }
 
   /* Если страницу открыли по ссылке /calculator/?shape=island, браузер уже выбрал форму,
